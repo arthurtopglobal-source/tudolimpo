@@ -6,7 +6,7 @@
     <title>Tudo Limpo | Alto Padrão em Higienização</title>
     <!-- Fonte Plus Jakarta Sans -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome para os ícones do Rodapé -->
+    <!-- FontAwesome para os ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -82,7 +82,7 @@
         }
         .tagline { color: var(--amber); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 0.9rem; margin-bottom: 10px; display: block; }
         .hero h1 { font-size: 3.5rem; color: white; line-height: 1.1; margin-bottom: 20px; font-weight: 700; }
-        .hero p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 40px; }
+        .hero p { font-size: 1.2rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 40px; }
 
         .hero-form-wrapper { width: 45%; max-width: 500px; z-index: 10; }
 
@@ -147,25 +147,67 @@
         .sucesso p { font-size: 14px; color: var(--text-light); margin-bottom: 20px;}
 
 
-        /* --- 4. BENTO GRID (SERVIÇOS) --- */
+        /* --- 4. BENTO GRID MULTIMÍDIA (SERVIÇOS) --- */
         .services { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
         .section-title { text-align: center; font-size: 2.5rem; color: var(--primary); margin-bottom: 50px; font-weight: 700; }
 
-        .bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; grid-auto-rows: minmax(220px, auto); }
-        .bento-card { 
-            background: white; border-radius: 16px; padding: 40px; text-decoration: none; color: var(--text-dark); 
-            transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column; justify-content: space-between; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #eee; position: relative;
+        .bento-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
         }
-        .bento-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
-        .bento-card h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; }
-        .bento-card p { color: var(--text-light); margin-bottom: 20px; flex-grow: 1; }
+        
+        .bento-card { 
+            background: white;
+            border-radius: 16px; 
+            text-decoration: none; 
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06); 
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .bento-media {
+            width: 100%;
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .bento-media img, .bento-media video {
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; /* Preenche todo o espaço, sem bordas pretas */
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        
+        .bento-card:hover .bento-media img, .bento-card:hover .bento-media video { transform: scale(1.05); }
+
+        /* Conteúdo do Cartão (Texto limpo embaixo) */
+        .bento-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .bento-content h3 { font-size: 1.5rem; color: var(--primary); margin-bottom: 10px; font-weight: 700; }
+        .bento-content p { color: var(--text-light); margin-bottom: 20px; font-size: 0.95rem; line-height: 1.6; flex-grow: 1; }
+        
         .selo { display: inline-block; background: var(--amber); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 15px; width: fit-content; }
         
         .btn-servico {
             display: block;
             text-align: center;
-            background-color: var(--amber);
+            background-color: var(--primary);
             color: white;
             padding: 12px 20px;
             border-radius: 8px;
@@ -175,17 +217,17 @@
             transition: background 0.3s;
             margin-top: auto;
         }
-        .bento-card:hover .btn-servico { background-color: var(--amber-escuro); }
+        .bento-card:hover .btn-servico { background-color: var(--amber); }
 
-        .card-1 { grid-column: span 2; grid-row: span 2; background: var(--primary); color: white; border: none; }
-        .card-1 h3 { color: white; font-size: 2.5rem; }
-        .card-1 p { color: rgba(255,255,255,0.8); font-size: 1.1rem; }
-        .card-1 .btn-servico { background-color: white; color: var(--primary); }
-        .card-1:hover .btn-servico { background-color: var(--offwhite); }
-        
-        .card-2 { grid-column: span 2; }
-        .card-3 { grid-column: span 1; }
-        .card-4 { grid-column: span 1; }
+        /* Lógica do Slider Automático (Card 1) */
+        .auto-slide-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        .auto-slide-img.active { opacity: 1; }
 
 
         /* --- 5. SOBRE A EMPRESA --- */
@@ -234,149 +276,61 @@
         .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: white; }
         .faq-answer-content { padding: 0 25px 25px 25px; color: var(--text-light); font-size: 1.05rem; line-height: 1.7; }
         
-        /* Estado ativo do FAQ */
         .faq-item.active { border-color: var(--amber); box-shadow: 0 10px 20px rgba(0,0,0,0.04); }
         .faq-item.active .faq-question i { transform: rotate(180deg); }
 
 
-        /* --- 8. PROVA SOCIAL (SLIDER) --- */
+        /* --- 8. PROVA SOCIAL (SLIDERS MULTIPLOS) --- */
         .social-proof { padding: 80px 5%; max-width: 1200px; margin: 0 auto; text-align: center; }
-        .slider-container { position: relative; max-width: 800px; margin: 0 auto; overflow: hidden; border-radius: 8px; aspect-ratio: 16/9; }
+        
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .slider-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .slider-title { font-size: 1.2rem; color: var(--primary); margin-bottom: 15px; font-weight: 700; }
+
+        .slider-container { 
+            position: relative; width: 100%; overflow: hidden; border-radius: 8px; aspect-ratio: 4/3; 
+        }
         .slider-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
         .img-before { z-index: 1; }
         .img-after { z-index: 2; clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
         .slider-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 3; opacity: 0; cursor: ew-resize; }
         .slider-line { position: absolute; top: 0; left: 50%; bottom: 0; width: 4px; background: white; z-index: 2; transform: translateX(-50%); pointer-events: none; }
-        .slider-line::after { content: '< >'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--amber); color: white; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .slider-line::after { content: '< >'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--amber); color: white; border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px;}
 
 
         /* --- 9. RODAPÉ ESCURO PROFISSIONAL --- */
-        footer {
-            background-color: #111111;
-            color: #cccccc;
-            padding: 80px 5% 30px;
-            font-size: 0.95rem;
-        }
-
-        .footer-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr 1fr 1fr;
-            gap: 60px;
-            border-bottom: 1px solid #2a2a2a;
-            padding-bottom: 50px;
-        }
-
-        .footer-col h4 {
-            color: var(--amber);
-            font-size: 1.1rem;
-            margin-bottom: 25px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .footer-col .logo {
-            margin-bottom: 20px;
-        }
-        
-        .footer-col .logo img {
-            max-height: 65px;
-            width: auto;
-            display: block;
-        }
-
-        .footer-info-extra {
-            margin-top: 25px;
-            font-size: 0.9rem;
-            color: #999999;
-            line-height: 1.8;
-        }
-        .footer-info-extra p {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .footer-info-extra i {
-            color: var(--amber);
-            width: 16px;
-            text-align: center;
-        }
-        .footer-info-extra strong {
-            color: #e0e0e0;
-            font-weight: 600;
-        }
-
-        .footer-link {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: #cccccc;
-            margin-bottom: 18px;
-            transition: color 0.3s, transform 0.3s;
-            text-decoration: none;
-            width: fit-content;
-        }
-
-        .footer-link:hover {
-            color: white;
-            transform: translateX(5px);
-        }
-
-        .footer-link i {
-            font-size: 1.3rem;
-            color: var(--amber);
-            width: 24px;
-            text-align: center;
-        }
-
-        .hours-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            background: rgba(255, 255, 255, 0.02);
-            border-radius: 8px;
-            padding: 15px 20px;
-            border: 1px solid #222;
-        }
-
-        .hours-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px 0;
-            border-bottom: 1px solid #2a2a2a;
-        }
-        
-        .hours-list li:last-child {
-            border-bottom: none;
-        }
-
-        .hours-list .day {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #e0e0e0;
-            font-weight: 500;
-        }
-
-        .hours-list .day i {
-            color: var(--amber);
-            font-size: 1.1rem;
-        }
-
-        .hours-list .time {
-            color: #999;
-            font-size: 0.95rem;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 30px;
-            font-size: 0.85rem;
-            color: #666666;
-        }
+        footer { background-color: #111111; color: #cccccc; padding: 80px 5% 30px; font-size: 0.95rem; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 60px; border-bottom: 1px solid #2a2a2a; padding-bottom: 50px; }
+        .footer-col h4 { color: var(--amber); font-size: 1.1rem; margin-bottom: 25px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-col .logo { margin-bottom: 20px; }
+        .footer-col .logo img { max-height: 65px; width: auto; display: block; }
+        .footer-info-extra { margin-top: 25px; font-size: 0.9rem; color: #999999; line-height: 1.8; }
+        .footer-info-extra p { display: flex; align-items: center; gap: 8px; }
+        .footer-info-extra i { color: var(--amber); width: 16px; text-align: center; }
+        .footer-info-extra strong { color: #e0e0e0; font-weight: 600; }
+        .footer-link { display: flex; align-items: center; gap: 12px; color: #cccccc; margin-bottom: 18px; transition: color 0.3s, transform 0.3s; text-decoration: none; width: fit-content; }
+        .footer-link:hover { color: white; transform: translateX(5px); }
+        .footer-link i { font-size: 1.3rem; color: var(--amber); width: 24px; text-align: center; }
+        .hours-list { list-style: none; padding: 0; margin: 0; background: rgba(255, 255, 255, 0.02); border-radius: 8px; padding: 15px 20px; border: 1px solid #222; }
+        .hours-list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #2a2a2a; }
+        .hours-list li:last-child { border-bottom: none; }
+        .hours-list .day { display: flex; align-items: center; gap: 10px; color: #e0e0e0; font-weight: 500; }
+        .hours-list .day i { color: var(--amber); font-size: 1.1rem; }
+        .hours-list .time { color: #999; font-size: 0.95rem; }
+        .footer-bottom { text-align: center; padding-top: 30px; font-size: 0.85rem; color: #666666; }
 
         /* --- 10. WHATSAPP FLUTUANTE --- */
         .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; box-shadow: 2px 2px 15px rgba(0,0,0,0.2); z-index: 9999; animation: pulse 2s infinite; }
@@ -386,16 +340,14 @@
         @media (max-width: 900px) {
             .hero { flex-direction: column; text-align: center; padding: 40px 5%; justify-content: center; min-height: auto;}
             .hero-content { width: 100%; margin-bottom: 40px; }
-            .hero h1 { font-size: 2.5rem; }
+            .hero h1 { font-size: 2.2rem; }
             .hero-form-wrapper { width: 100%; max-width: 100%; }
-            .grade-servico { grid-template-columns: 1fr; } 
+            
             .bento-grid { grid-template-columns: 1fr; }
-            .card-1, .card-2, .card-3, .card-4 { grid-column: span 1; grid-row: span 1; }
             .about { flex-direction: column; text-align: center; gap: 40px; }
             .founder-badge { right: 50%; transform: translateX(50%); bottom: -20px; width: max-content; }
             .diff-container { grid-template-columns: 1fr; }
-            
-            /* Rodapé no celular alinhado à esquerda (mais profissional) */
+            .sliders-grid { grid-template-columns: 1fr; gap: 40px; }
             .footer-grid { grid-template-columns: 1fr; text-align: left; gap: 50px; }
             .footer-col .logo img { margin: 0; }
             .footer-link { justify-content: flex-start; }
@@ -413,9 +365,9 @@
     <!-- Sessão Hero (Banner + Formulário) -->
     <section class="hero">
         <div class="hero-content">
-            <span class="tagline">Alto Padrão em Higienização</span>
-            <h1>Devolvemos a alma ao seu ambiente.</h1>
-            <p>Esqueça limpezas superficiais. Utilizamos tecnologia de extração profunda para renovar, proteger e transformar os estofados da sua casa ou empresa.</p>
+            <span class="tagline">HIGIENIZAÇÃO E BLINDAGEM PREMIUM</span>
+            <h1>Seu estofado impecável, protegido e livre de ácaros.</h1>
+            <p>Não mascaramos a sujeira, nós a extraímos. Através de uma tecnologia avançada, eliminamos manchas, odores e bactérias invisíveis a olho nu, garantindo um ambiente mais saudável e renovado para sua família.</p>
         </div>
 
         <!-- Início do Formulário Inteligente -->
@@ -532,43 +484,60 @@
         </div>
     </section>
 
-    <!-- Sessão Serviços -->
+    <!-- Sessão Serviços (NOVO VÍDEO INTEIRO) -->
     <section id="servicos" class="services">
-        <h2 class="section-title">Nossos Serviços</h2>
+        <h2 class="section-title">O padrão exigido pela sua casa.</h2>
+        
         <div class="bento-grid">
-            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20a%20Higienização%20de%20Sofás." target="_blank" class="bento-card card-1">
-                <div>
-                    <span class="selo">✦ Carro Chefe</span>
-                    <h3>Higienização de Sofás</h3>
-                    <p>Remoção de sujidades profundas, manchas difíceis e odores. Seu sofá com aspecto, toque e aroma de novo.</p>
+            
+            <!-- Cartão 1: Higienização (Com Slider Automático no Topo) -->
+            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Higienização%20de%20Estofados." target="_blank" class="bento-card">
+                <div class="bento-media" id="higienizacao-slider">
+                    <!-- As imagens revezam automaticamente, sem texto em cima -->
+                    <img src="https://i.imgur.com/6GvISzp.jpg" alt="Sofá" class="auto-slide-img active">
+                    <img src="https://i.imgur.com/pbRZvag.jpg" alt="Tapete" class="auto-slide-img">
+                    <img src="https://i.imgur.com/U94J2ll.jpg" alt="Cortina" class="auto-slide-img">
                 </div>
-                <span class="btn-servico">Orçamento para Sofá</span>
+                
+                <div class="bento-content">
+                    <span class="selo">✦ O mais solicitado</span>
+                    <h3>Renovação de Estofados</h3>
+                    <p>Extração profunda em sofás, tapetes e cortinas. Arrancamos a sujeira e os odores pela raiz, devolvendo a textura e a beleza original ao seu ambiente.</p>
+                    <span class="btn-servico">Orçamento de Higienização</span>
+                </div>
             </a>
             
-            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Blindagem%20e%20Impermeabilização." target="_blank" class="bento-card card-2">
-                <div>
-                    <span class="selo">Garantia de 1 Ano</span>
-                    <h3>Blindagem / Impermeabilização</h3>
-                    <p>Proteção invisível contra líquidos, vinhos e acidentes diários. Aumenta a vida útil do tecido em até 3x.</p>
+            <!-- Cartão 2: Impermeabilização (NOVO VÍDEO NO TOPO - PREENCHE TUDO E APARECE BEM) -->
+            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20Blindagem%20e%20Impermeabilização." target="_blank" class="bento-card">
+                <div class="bento-media">
+                    <video autoplay loop muted playsinline>
+                        <!-- LINK DO VÍDEO ATUALIZADO AQUI -->
+                        <source src="https://i.imgur.com/1Tuybup.mp4" type="video/mp4">
+                    </video>
                 </div>
-                <span class="btn-servico">Orçamento para Blindagem</span>
+                
+                <div class="bento-content">
+                    <span class="selo" style="background-color: #2c3e50;">🛡️ 1 Ano de Garantia</span>
+                    <h3>Blindagem Premium</h3>
+                    <p>Uma barreira de proteção invisível que repele líquidos e evita acidentes permanentes. Preserve seu investimento e aumente a vida útil do seu móvel.</p>
+                    <span class="btn-servico">Blindar meu Estofado</span>
+                </div>
             </a>
 
-            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20a%20Lavagem%20de%20Tapetes." target="_blank" class="bento-card card-3">
-                <div>
-                    <h3>Lavagem de Tapetes</h3>
-                    <p>Cuidado específico para cada tipo de trama, de sintéticos a persas. Devolvemos a maciez original.</p>
+            <!-- Cartão 3: Limpeza Pós-Obra (Com Imagem Fixa no Topo) -->
+            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20a%20Limpeza%20Pós-Obra." target="_blank" class="bento-card">
+                <div class="bento-media">
+                    <img src="https://i.imgur.com/TxWdfTS.jpg" alt="Limpeza Pós-Obra">
                 </div>
-                <span class="btn-servico">Orçamento para Tapete</span>
-            </a>
-
-            <a href="https://wa.me/5598992103535?text=Olá,%20gostaria%20de%20um%20orçamento%20para%20o%20Spa%20do%20Colchão." target="_blank" class="bento-card card-4">
-                <div>
-                    <h3>Spa do Colchão</h3>
-                    <p>Eliminação de 99,9% dos ácaros e fungos. Durma respirando saúde.</p>
+                
+                <div class="bento-content">
+                    <span class="selo" style="background-color: #7f8c8d;">✨ Fino Trato</span>
+                    <h3>Limpeza Pós-Obra</h3>
+                    <p>Remoção de resíduos pesados e da incômoda poeira fina. Deixamos seu novo espaço perfeitamente limpo e preparado para a sua mudança.</p>
+                    <span class="btn-servico">Orçamento Pós-Obra</span>
                 </div>
-                <span class="btn-servico">Orçamento para Colchão</span>
             </a>
+            
         </div>
     </section>
 
@@ -579,28 +548,28 @@
             <div class="founder-badge">Saulo, Fundador</div>
         </div>
         <div class="about-text">
-            <h2>A excelência em cada detalhe.</h2>
-            <p>Fundada por Saulo, a <strong>Tudo Limpo</strong> nasceu com um propósito claro: elevar o padrão de higienização de estofados. Não somos apenas uma empresa de limpeza; somos especialistas em saúde, estética e conservação do seu patrimônio.</p>
-            <p>Utilizamos tecnologia de ponta, maquinário de extração profunda e produtos biodegradáveis, seguros para crianças e pets, garantindo que sua família respire um ar mais puro, livre de ácaros, fungos e bactérias.</p>
-            <p>Nosso compromisso inegociável é com o seu bem-estar, a transparência no atendimento e resultados que transformam o seu ambiente com excelência e sofisticação.</p>
+            <h2>Compromisso inegociável com a sua saúde.</h2>
+            <p>A <strong>Tudo Limpo</strong> nasceu para redefinir o mercado de cuidados com estofados. Nós não fazemos apenas limpezas superficiais; nós aplicamos engenharia de higienização para promover saúde e bem-estar no lugar mais importante do mundo: a sua casa.</p>
+            <p>Com maquinário de extração de alto desempenho e uma linha de produtos premium — 100% biodegradáveis e seguros para bebês e animais de estimação —, nós desintoxicamos o seu ambiente, eliminando fungos, ácaros e bactérias responsáveis por alergias.</p>
+            <p>A excelência técnica e a transparência absoluta no atendimento nos tornaram a escolha número um de famílias e empresas exigentes.</p>
         </div>
     </section>
 
     <!-- Diferenciais -->
     <section id="diferenciais" class="differentials">
-        <h2 class="section-title">Por que escolher a Tudo Limpo?</h2>
+        <h2 class="section-title">O diferencial da nossa tecnologia</h2>
         <div class="diff-container">
             <div class="diff-item">
-                <h4>Secagem Ultrarrápida</h4>
-                <p>Nossos maquinários reduzem a umidade ao mínimo, permitindo que você use seu móvel no mesmo dia.</p>
+                <h4>Pronto para uso em horas</h4>
+                <p>Nossas extratoras de alta potência sugam até as camadas mais profundas, garantindo uma secagem ultrarrápida no mesmo dia.</p>
             </div>
             <div class="diff-item">
-                <h4>Produtos Biodegradáveis</h4>
-                <p>Trabalhamos com linhas de produtos ecologicamente corretos, seguros para crianças e pets.</p>
+                <h4>Segurança para sua família</h4>
+                <p>Fórmulas exclusivas e ecologicamente corretas. Sem riscos de intoxicação, sem cheiro forte, totalmente seguro para pets e crianças.</p>
             </div>
             <div class="diff-item">
-                <h4>Pontualidade</h4>
-                <p>Respeitamos seu tempo. Agendamento preciso e atendimento executado exatamente como combinado.</p>
+                <h4>Profissionalismo e Precisão</h4>
+                <p>Respeitamos sua agenda. Execução silenciosa, agendamento pontual e a garantia de que seu ambiente ficará organizado.</p>
             </div>
         </div>
     </section>
@@ -673,17 +642,50 @@
         </div>
     </section>
 
-    <!-- Prova Social -->
+    <!-- Prova Social (Nova Grade de Sliders) -->
     <section id="avaliacoes" class="social-proof">
-        <h2 class="section-title">Resultados que impressionam</h2>
-        <div class="slider-container">
-            <img src="https://i.imgur.com/42IYl1r.jpg" alt="Sofá Antes" class="slider-img img-before">
-            <img src="https://i.imgur.com/66gQNlA.jpg" alt="Sofá Depois" class="slider-img img-after" id="img-after">
+        <h2 class="section-title">Resultados que comprovam</h2>
+        <p style="margin-top: -30px; margin-bottom: 30px; color: var(--text-light);">Arraste a barra central e veja a transformação real dos nossos serviços.</p>
+        
+        <div class="sliders-grid">
             
-            <input type="range" min="0" max="100" value="50" class="slider-input" id="slider">
-            <div class="slider-line" id="slider-line"></div>
+            <!-- Slider 1: Sofá -->
+            <div class="slider-wrapper">
+                <h4 class="slider-title">Restruturação de Sofá</h4>
+                <div class="slider-container">
+                    <img src="https://i.imgur.com/mcdCmrH.jpg" alt="Sofá Antes" class="slider-img img-before">
+                    <img src="https://i.imgur.com/aoLDxJq.jpg" alt="Sofá Depois" class="slider-img img-after">
+                    
+                    <input type="range" min="0" max="100" value="50" class="slider-input">
+                    <div class="slider-line"></div>
+                </div>
+            </div>
+
+            <!-- Slider 2: Colchão -->
+            <div class="slider-wrapper">
+                <h4 class="slider-title">Desinfecção de Colchão</h4>
+                <div class="slider-container">
+                    <img src="https://i.imgur.com/uuUOTKN.jpg" alt="Colchão Antes" class="slider-img img-before">
+                    <img src="https://i.imgur.com/lEhJix3.jpg" alt="Colchão Depois" class="slider-img img-after">
+                    
+                    <input type="range" min="0" max="100" value="50" class="slider-input">
+                    <div class="slider-line"></div>
+                </div>
+            </div>
+
+            <!-- Slider 3: Pós Obra -->
+            <div class="slider-wrapper">
+                <h4 class="slider-title">Finalização Pós-Obra</h4>
+                <div class="slider-container">
+                    <img src="https://i.imgur.com/rSrUdEU.jpg" alt="Pós Obra Antes" class="slider-img img-before">
+                    <img src="https://i.imgur.com/TxWdfTS.jpg" alt="Pós Obra Depois" class="slider-img img-after">
+                    
+                    <input type="range" min="0" max="100" value="50" class="slider-input">
+                    <div class="slider-line"></div>
+                </div>
+            </div>
+
         </div>
-        <p style="margin-top: 20px; color: var(--text-light);">Arraste para ver a diferença.</p>
     </section>
 
     <!-- Rodapé Escuro Profissional -->
@@ -836,25 +838,36 @@
             if (linkFinal) window.open(linkFinal, '_blank');
         });
 
-        // 2. Script do Slider Antes/Depois
-        const slider = document.getElementById('slider');
-        const imgAfter = document.getElementById('img-after');
-        const sliderLine = document.getElementById('slider-line');
+        // 2. Script para Slider Automático da "Higienização"
+        const bgSlides = document.querySelectorAll('.auto-slide-img');
+        if (bgSlides.length > 0) {
+            let currentBgSlide = 0;
+            setInterval(() => {
+                bgSlides[currentBgSlide].classList.remove('active');
+                currentBgSlide = (currentBgSlide + 1) % bgSlides.length;
+                bgSlides[currentBgSlide].classList.add('active');
+            }, 3000); // Troca a imagem a cada 3 segundos suavemente
+        }
 
-        slider.addEventListener('input', (e) => {
-            const sliderValue = e.target.value;
-            imgAfter.style.clipPath = `polygon(${sliderValue}% 0, 100% 0, 100% 100%, ${sliderValue}% 100%)`;
-            sliderLine.style.left = `${sliderValue}%`;
+        // 3. Script para os MÚLTIPLOS Sliders Antes/Depois
+        const sliders = document.querySelectorAll('.slider-container');
+        sliders.forEach(container => {
+            const sliderInput = container.querySelector('.slider-input');
+            const imgAfter = container.querySelector('.img-after');
+            const sliderLine = container.querySelector('.slider-line');
+
+            sliderInput.addEventListener('input', (e) => {
+                const sliderValue = e.target.value;
+                imgAfter.style.clipPath = `polygon(${sliderValue}% 0, 100% 0, 100% 100%, ${sliderValue}% 100%)`;
+                sliderLine.style.left = `${sliderValue}%`;
+            });
         });
 
-        // 3. Script do FAQ (Acordeão)
+        // 4. Script do FAQ (Acordeão)
         const faqItems = document.querySelectorAll('.faq-item');
-        
         faqItems.forEach(item => {
             const question = item.querySelector('.faq-question');
-            
             question.addEventListener('click', () => {
-                // Fecha qualquer outro item que esteja aberto (opcional, para manter só um aberto por vez)
                 faqItems.forEach(i => {
                     if (i !== item && i.classList.contains('active')) {
                         i.classList.remove('active');
@@ -862,12 +875,10 @@
                     }
                 });
 
-                // Alterna a classe ativa do item clicado
                 item.classList.toggle('active');
                 
                 const answer = item.querySelector('.faq-answer');
                 if (item.classList.contains('active')) {
-                    // Define a altura máxima baseada no conteúdo real
                     answer.style.maxHeight = answer.scrollHeight + "px";
                 } else {
                     answer.style.maxHeight = null;
